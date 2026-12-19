@@ -1,0 +1,308 @@
+<resources>
+    <string name="app_name">NoteKu</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_tagline">Ruang tulis tenang, selalu tersinkronisasi di cloud.</string>
+    <string name="auth_description">Masuk dengan akun Google Anda agar setiap catatan tersimpan aman dan dapat diakses di semua perangkat secara real-time.</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_signing_in">Menghubungkan akun…</string>
+    <string name="auth_welcome_illustration_cd">Ilustrasi lembaran kertas menuju awan cloud</string>
+    <string name="auth_feature_sync">Sinkronisasi real-time</string>
+    <string name="auth_feature_offline">Tetap siap saat offline</string>
+    <string name="auth_feature_private">Pribadi &amp; terisolasi</string>
+    <string name="auth_error_no_activity">Tidak dapat membuka Google Sign-In tanpa konteks Activity.</string>
+    <string name="auth_error_missing_config">Konfigurasi Google Sign-In tidak ditemukan.</string>
+    <string name="auth_error_unknown_credential">Tipe kredensial tidak dikenali.</string>
+    <string name="auth_error_generic">Gagal masuk dengan Google.</string>
+
+    <!-- Sync Status -->
+    <string name="sync_status_synced">Tersinkronisasi</string>
+    <string name="sync_status_syncing">Menyinkronkan…</string>
+    <string name="sync_status_offline">Offline · Tersimpan lokal</string>
+    <string name="sync_status_saving">Menyimpan…</string>
+    <string name="sync_status_saved_cloud">Tersimpan di cloud</string>
+
+    <!-- Relative Time & Word Count -->
+    <string name="time_just_now">Baru saja</string>
+    <string name="time_minutes_ago">%1$d mnt lalu</string>
+    <string name="time_hours_ago">%1$d jam lalu</string>
+    <string name="time_days_ago">%1$d hari lalu</string>
+    <string name="editor_word_char_count">%1$d kata · %2$d karakter</string>
+
+    <!-- Notes List -->
+    <string name="search_notes_placeholder">Cari catatan atau tag…</string>
+    <string name="clear_search_cd">Hapus pencarian</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_pinned">Disematkan</string>
+    <string name="filter_archived">Arsip</string>
+    <string name="section_pinned">DISEMATKAN</string>
+    <string name="section_other">LAINNYA</string>
+    <string name="section_archived">DIARSIPKAN</string>
+    <string name="new_note_fab">Catatan Baru</string>
+    <string name="toggle_layout_grid_cd">Tampilan kisi</string>
+    <string name="toggle_layout_list_cd">Tampilan daftar</string>
+    <string name="account_menu_cd">Akun dan status sinkronisasi</string>
+    <string name="note_options_cd">Opsi catatan</string>
+    <string name="untitled_note">Tanpa judul</string>
+
+    <!-- Empty & Error States -->
+    <string name="empty_notes_title">Lembaran masih bersih</string>
+    <string name="empty_notes_subtitle">Mulai tulis ide, rencana, atau catatan singkat. Semua otomatis tersinkronisasi ke cloud.</string>
+    <string name="empty_pinned_title">Belum ada catatan disematkan</string>
+    <string name="empty_pinned_subtitle">Sematkan catatan penting agar selalu berada di bagian paling atas.</string>
+    <string name="empty_archived_title">Arsip masih kosong</string>
+    <string name="empty_archived_subtitle">Catatan yang diarsipkan akan tersimpan rapi di sini tanpa memenuhi daftar utama.</string>
+    <string name="empty_search_title">Tidak ditemukan</string>
+    <string name="empty_search_subtitle">Coba kata kunci lain atau bersihkan filter pencarian.</string>
+    <string name="empty_illustration_cd">Ilustrasi buku catatan terbuka dan pena</string>
+    <string name="error_loading_notes">Gagal memuat catatan dari cloud</string>
+    <string name="retry_action">Coba lagi</string>
+
+    <!-- Editor -->
+    <string name="editor_back_cd">Kembali dan simpan</string>
+    <string name="editor_title_placeholder">Judul catatan</string>
+    <string name="editor_content_placeholder">Mulai menulis di sini…</string>
+    <string name="editor_pin_cd">Sematkan catatan</string>
+    <string name="editor_unpin_cd">Lepas sematan</string>
+    <string name="editor_archive_cd">Arsipkan catatan</string>
+    <string name="editor_unarchive_cd">Keluarkan dari arsip</string>
+    <string name="editor_color_cd">Pilih warna kertas</string>
+    <string name="editor_delete_cd">Hapus catatan</string>
+    <string name="editor_add_tag">+ Tag</string>
+    <string name="editor_remove_tag_cd">Hapus tag %1$s</string>
+    <string name="editor_tag_dialog_title">Tambah tag</string>
+    <string name="editor_tag_placeholder">Contoh: Pribadi, Kerja, Ide</string>
+    <string name="editor_delete_dialog_title">Hapus catatan ini?</string>
+    <string name="editor_delete_dialog_body">Catatan akan dihapus permanen dari perangkat ini dan cloud.</string>
+    <string name="editor_select_note_prompt">Pilih catatan di sebelah kiri atau buat catatan baru untuk mulai menulis.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_pin">Sematkan</string>
+    <string name="action_unpin">Lepas sematan</string>
+    <string name="action_archive">Arsipkan</string>
+    <string name="action_unarchive">Pulihkan dari arsip</string>
+
+    <!-- Paper Tints -->
+    <string name="tint_default">Kertas</string>
+    <string name="tint_sand">Pasir</string>
+    <string name="tint_sage">Daun</string>
+    <string name="tint_sky">Langit</string>
+    <string name="tint_blush">Senja</string>
+    <string name="tint_mist">Kabut</string>
+
+    <!-- Account Sheet -->
+    <string name="account_sheet_title">Akun &amp; Sinkronisasi Cloud</string>
+    <string name="account_sync_info">Catatan Anda tersimpan otomatis di Cloud Firestore dan tetap dapat dibaca atau ditulis saat offline.</string>
+    <string name="account_sign_out">Keluar dari akun</string>
+    <string name="account_total_notes">%1$d catatan tersimpan</string>
+
+    <!-- Snackbar & Status Messages -->
+    <string name="snackbar_note_archived">Catatan dipindahkan ke arsip</string>
+    <string name="snackbar_note_unarchived">Catatan dikembalikan ke daftar utama</string>
+    <string name="snackbar_note_deleted">Catatan dihapus</string>
+    <string name="snackbar_note_pinned">Catatan disematkan</string>
+    <string name="snackbar_note_unpinned">Sematan dilepas</string>
+    <string name="msg_pin_created">PIN keamanan berhasil dibuat</string>
+    <string name="msg_pin_updated">PIN keamanan berhasil diperbarui</string>
+    <string name="msg_note_locked">Catatan berhasil dikunci</string>
+    <string name="msg_note_unlocked">Kunci catatan dinonaktifkan</string>
+    <string name="msg_security_updated">Pengaturan keamanan diperbarui</string>
+    <string name="msg_auto_sync_enabled">Sinkronisasi otomatis diaktifkan</string>
+    <string name="msg_auto_sync_paused">Sinkronisasi otomatis dijeda (mode lokal)</string>
+    <string name="msg_syncing_cloud">Menyinkronkan catatan dengan cloud…</string>
+    <string name="msg_backup_saved">Cadangan %1$d catatan berhasil disimpan</string>
+    <string name="msg_backup_failed">Gagal menyimpan file cadangan.</string>
+    <string name="msg_restore_empty">Tidak ada catatan yang ditemukan di file cadangan.</string>
+    <string name="msg_restore_success">%1$d catatan berhasil dipulihkan dari cadangan</string>
+    <string name="msg_restore_failed">Gagal memulihkan catatan dari cadangan.</string>
+    <string name="msg_restore_invalid">File cadangan tidak valid atau rusak.</string>
+
+    <!-- Error Messages -->
+    <string name="err_sync_cloud">Gagal menyinkronkan catatan dari cloud.</string>
+    <string name="err_save_pin">Gagal menyimpan PIN keamanan.</string>
+    <string name="err_pin_incorrect">PIN tidak sesuai.</string>
+    <string name="err_pin_remaining">PIN salah. Sisa percobaan: %1$d.</string>
+    <string name="err_pin_lockout">Terlalu banyak percobaan gagal. Coba lagi dalam %1$d detik.</string>
+    <string name="err_pin_lockout_30">PIN salah 5 kali. Coba lagi dalam 30 detik.</string>
+    <string name="err_pin_not_set">PIN keamanan belum dibuat.</string>
+    <string name="err_pin_same_as_old">PIN baru harus berbeda dari PIN saat ini.</string>
+    <string name="err_pin_format">PIN harus terdiri dari 4 hingga 6 angka.</string>
+    <string name="err_biometric_need_pin">Masukkan PIN sekali di perangkat ini untuk mengaktifkan biometrik.</string>
+    <string name="err_biometric_resync">Autentikasi biometrik perlu disinkronkan ulang. Silakan masukkan PIN Anda.</string>
+    <string name="err_use_pin_fallback">Silakan gunakan PIN Anda.</string>
+    <string name="err_change_pin">Gagal mengganti PIN.</string>
+    <string name="err_decrypt_open">Gagal mendekripsi isi catatan terkunci.</string>
+    <string name="err_lock_note">Gagal mengunci catatan ke cloud.</string>
+    <string name="err_unlock_note">Gagal membuka kunci catatan.</string>
+    <string name="err_decrypt_unlock">Gagal mendekripsi catatan untuk membuka kunci.</string>
+    <string name="err_update_security">Gagal memperbarui pengaturan keamanan.</string>
+    <string name="err_update_pin_status">Gagal memperbarui sematan catatan.</string>
+    <string name="err_update_archive">Gagal memperbarui status arsip.</string>
+    <string name="err_delete_note">Gagal menghapus catatan.</string>
+    <string name="err_locked_key_inactive">Kunci enkripsi tidak aktif; perubahan catatan terkunci tidak disimpan.</string>
+    <string name="err_save_cloud">Gagal menyimpan catatan ke cloud.</string>
+    <string name="err_sync_changes">Gagal menyinkronkan perubahan.</string>
+    <string name="err_update_sync">Gagal memperbarui status sinkronisasi.</string>
+
+    <!-- Lock Note & Security Settings -->
+    <string name="action_lock_note">Kunci Catatan</string>
+    <string name="action_unlock_note">Buka Kunci Catatan</string>
+    <string name="note_locked_cd">Catatan terkunci</string>
+    <string name="note_locked_badge">Terkunci</string>
+    <string name="lock_dialog_open_title">Catatan Terkunci</string>
+    <string name="lock_dialog_open_subtitle">Masukkan PIN atau biometrik untuk membuka isi catatan.</string>
+    <string name="lock_dialog_lock_title">Kunci Catatan</string>
+    <string name="lock_dialog_lock_subtitle">Verifikasi identitas untuk mengenkripsi dan mengunci catatan ini.</string>
+    <string name="lock_dialog_unlock_title">Buka Kunci Catatan</string>
+    <string name="lock_dialog_unlock_subtitle">Verifikasi identitas untuk menonaktifkan kunci pada catatan ini.</string>
+    <string name="lock_dialog_delete_title">Hapus Catatan Terkunci</string>
+    <string name="lock_dialog_delete_subtitle">Verifikasi identitas sebelum menghapus catatan terkunci.</string>
+    <string name="lock_dialog_verify_title">Verifikasi Keamanan</string>
+    <string name="lock_dialog_verify_bio_provision">Masukkan PIN Anda untuk mengaktifkan autentikasi biometrik di perangkat ini.</string>
+    <string name="lock_dialog_verify_method">Verifikasi identitas untuk mengubah metode autentikasi.</string>
+    <string name="security_settings_title">Pengaturan Keamanan</string>
+    <string name="security_settings_cd">Pengaturan keamanan catatan</string>
+    <string name="security_settings_subtitle">Lindungi catatan pribadi dengan enkripsi PIN dan biometrik.</string>
+    <string name="security_pin_create">Buat PIN</string>
+    <string name="security_pin_create_desc">Atur PIN 4–6 angka untuk mengunci catatan pribadi.</string>
+    <string name="security_pin_change">Ganti PIN</string>
+    <string name="security_pin_change_desc">Ubah PIN keamanan catatan Anda.</string>
+    <string name="security_pin_status_ready">PIN aktif · Catatan terkunci terenkripsi</string>
+    <string name="security_pin_status_unset">PIN belum diatur</string>
+    <string name="security_biometric_title">Autentikasi Biometrik</string>
+    <string name="security_biometric_desc_available">Gunakan sidik jari atau pengenalan wajah perangkat.</string>
+    <string name="security_biometric_desc_none_enrolled">Belum ada biometrik terdaftar di pengaturan perangkat Anda.</string>
+    <string name="security_biometric_desc_unavailable">Perangkat ini tidak mendukung autentikasi biometrik.</string>
+    <string name="security_auth_method_title">Metode Autentikasi</string>
+    <string name="security_method_pin_only">PIN saja</string>
+    <string name="security_method_pin_only_desc">Selalu minta PIN NoteKu untuk membuka catatan terkunci.</string>
+    <string name="security_method_biometric_pin">Biometrik &amp; PIN</string>
+    <string name="security_method_biometric_pin_desc">Gunakan sidik jari/wajah Android dengan PIN sebagai cadangan.</string>
+    <string name="security_auto_lock_title">Penguncian Otomatis</string>
+    <string name="security_auto_lock_desc">Atur kapan catatan terkunci meminta autentikasi kembali.</string>
+    <string name="security_auto_lock_immediate">Langsung</string>
+    <string name="security_auto_lock_1m">Setelah 1 menit</string>
+    <string name="security_auto_lock_5m">Setelah 5 menit</string>
+    <string name="security_auto_lock_15m">Setelah 15 menit</string>
+    <string name="lock_pin_enter_hint">Masukkan 4–6 angka PIN Anda</string>
+    <string name="lock_pin_create_title">Buat PIN Keamanan</string>
+    <string name="lock_pin_create_subtitle">PIN ini mengenkripsi isi catatan terkunci dan tidak pernah disimpan dalam teks biasa.</string>
+    <string name="lock_pin_confirm_title">Konfirmasi PIN</string>
+    <string name="lock_pin_confirm_subtitle">Masukkan kembali PIN yang sama untuk memastikan.</string>
+    <string name="lock_pin_mismatch">PIN konfirmasi tidak cocok. Silakan coba lagi.</string>
+    <string name="lock_pin_change_current_title">Masukkan PIN Saat Ini</string>
+    <string name="lock_pin_change_current_subtitle">Verifikasi PIN lama sebelum membuat PIN baru.</string>
+    <string name="lock_pin_change_new_title">Masukkan PIN Baru</string>
+    <string name="lock_pin_change_new_subtitle">Pilih 4–6 angka yang berbeda dari PIN sebelumnya.</string>
+    <string name="lock_use_biometric">Gunakan Biometrik</string>
+    <string name="lock_use_pin">Gunakan PIN</string>
+    <string name="lock_continue">Lanjutkan</string>
+    <string name="lock_confirm">Simpan PIN</string>
+    <string name="lock_unlock_action">Buka</string>
+    <string name="lock_biometric_prompt_title">Autentikasi NoteKu</string>
+    <string name="lock_biometric_prompt_subtitle">Verifikasi biometrik untuk mengakses catatan terkunci</string>
+    <string name="lock_keypad_backspace_cd">Hapus angka terakhir</string>
+    <string name="lock_close_cd">Tutup autentikasi</string>
+    <string name="lock_enable_biometric_setup">Aktifkan juga kunci biometrik (sidik jari/wajah)</string>
+
+    <!-- Unified Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_cd">Buka pengaturan aplikasi</string>
+    <string name="settings_back_cd">Kembali ke daftar catatan</string>
+    <string name="settings_account_entry_subtitle">Tampilan, bahasa, keamanan, catatan, dan data</string>
+    <string name="settings_search_placeholder">Cari pengaturan…</string>
+    <string name="settings_search_empty">Pengaturan tidak ditemukan untuk kata kunci tersebut.</string>
+
+    <!-- A. Tampilan -->
+    <string name="settings_section_appearance">Tampilan</string>
+    <string name="settings_theme_title">Tema Aplikasi</string>
+    <string name="settings_theme_subtitle">Pilih tampilan aplikasi sesuai preferensi Anda.</string>
+    <string name="settings_theme_sheet_title">Pilih Tema</string>
+    <string name="settings_theme_dark">Mode Gelap</string>
+    <string name="settings_theme_dark_desc">Latar belakang gelap yang nyaman di mata.</string>
+    <string name="settings_theme_light">Mode Terang</string>
+    <string name="settings_theme_light_desc">Nuansa kertas terang yang bersih dan minimalis.</string>
+    <string name="settings_theme_system">Ikuti Sistem Android</string>
+    <string name="settings_theme_system_desc">Menyesuaikan otomatis dengan tema perangkat Anda.</string>
+
+    <!-- Language -->
+    <string name="settings_section_language">Bahasa</string>
+    <string name="settings_language_title">Bahasa Aplikasi</string>
+    <string name="settings_language_subtitle">Pilih bahasa yang digunakan NoteKu.</string>
+    <string name="settings_language_sheet_title">Pilih Bahasa</string>
+    <string name="settings_language_id">Bahasa Indonesia</string>
+    <string name="settings_language_id_desc">Bahasa default aplikasi NoteKu.</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_en_desc">Display NoteKu interface in English.</string>
+
+    <!-- B. Keamanan -->
+    <string name="settings_section_security">Keamanan</string>
+    <string name="security_auth_method_desc">Pilih cara verifikasi untuk catatan terkunci.</string>
+
+    <!-- C. Pengaturan Catatan -->
+    <string name="settings_section_notes">Pengaturan Catatan</string>
+    <string name="settings_sort_order_title">Urutan Catatan</string>
+    <string name="settings_sort_order_desc">Atur urutan tampilan catatan.</string>
+    <string name="settings_sort_updated_desc">Terbaru Diperbarui</string>
+    <string name="settings_sort_created_desc">Terbaru Dibuat</string>
+    <string name="settings_sort_title_asc">Judul (A–Z)</string>
+    <string name="settings_confirm_delete_title">Konfirmasi Sebelum Menghapus</string>
+    <string name="settings_confirm_delete_desc">Tampilkan dialog konfirmasi sebelum catatan dihapus permanen.</string>
+    <string name="settings_default_layout_title">Tampilan Daftar Catatan</string>
+    <string name="settings_default_layout_desc">Pilih tata letak catatan.</string>
+    <string name="settings_default_layout_list">Daftar</string>
+    <string name="settings_default_layout_grid">Kisi</string>
+    <string name="settings_default_tint_title">Warna Kertas Default</string>
+    <string name="settings_default_tint_desc">Pilih warna untuk catatan baru.</string>
+    <string name="settings_selected_cd">Dipilih</string>
+
+    <!-- D. Sinkronisasi dan Data -->
+    <string name="settings_section_sync">Sinkronisasi &amp; Data</string>
+    <string name="settings_sync_status_title">Status Sinkronisasi</string>
+    <string name="settings_sync_last_time_label">Sinkronisasi terakhir</string>
+    <string name="settings_sync_never">Belum pernah tersinkronisasi</string>
+    <string name="settings_sync_count_label">Catatan tersinkronisasi</string>
+    <string name="settings_sync_count_value">%1$d catatan</string>
+    <string name="settings_sync_in_progress">Sinkronisasi sedang berlangsung…</string>
+    <string name="settings_sync_error_prefix">Sinkronisasi gagal: %1$s</string>
+    <string name="settings_sync_notes_summary">%1$d catatan · %2$d terkunci</string>
+    <string name="settings_sync_now">Sinkronkan sekarang</string>
+    <string name="settings_auto_sync_title">Sinkronisasi otomatis</string>
+    <string name="settings_auto_sync_desc">Sinkronkan perubahan catatan secara real-time dengan Cloud Firestore.</string>
+    <string name="settings_auto_sync_paused">Sinkronisasi otomatis dijeda · Mode lokal aktif</string>
+    <string name="settings_backup_info_title">Backup Terakhir</string>
+    <string name="settings_backup_none">Belum ada cadangan</string>
+    <string name="settings_backup_status_label">Status</string>
+    <string name="settings_backup_status_success">Berhasil</string>
+    <string name="settings_backup_status_failed">Gagal</string>
+    <string name="settings_backup_time_label">Waktu</string>
+    <string name="settings_backup_size_label">Ukuran file</string>
+    <string name="settings_backup_location_label">Lokasi</string>
+    <string name="settings_backup_location_device">Penyimpanan Perangkat</string>
+    <string name="settings_backup_location_drive">Google Drive</string>
+    <string name="settings_backup_location_downloads">Folder Unduhan</string>
+    <string name="settings_backup_title">Cadangkan Catatan</string>
+    <string name="settings_backup_desc">Ekspor semua catatan ke file JSON. Catatan terkunci tetap terenkripsi.</string>
+    <string name="settings_restore_title">Pulihkan Catatan</string>
+    <string name="settings_restore_desc">Impor catatan dari file cadangan JSON NoteKu sebelumnya.</string>
+
+    <!-- Storage Info -->
+    <string name="settings_section_storage">Informasi Penyimpanan</string>
+    <string name="settings_storage_total_notes">Total catatan</string>
+    <string name="settings_storage_locked_notes">Catatan dikunci</string>
+    <string name="settings_storage_pinned_notes">Catatan disematkan</string>
+    <string name="settings_storage_archived_notes">Catatan diarsipkan</string>
+    <string name="settings_storage_total_size">Total ukuran data catatan</string>
+
+    <!-- E. Tentang NoteKu -->
+    <string name="settings_section_about">Tentang NoteKu</string>
+    <string name="settings_about_version_title">Versi Aplikasi</string>
+    <string name="settings_about_version_value">Versi %1$s (Build %2$d)</string>
+    <string name="settings_about_info_title">Informasi Aplikasi</string>
+    <string name="settings_about_info_desc">NoteKu adalah aplikasi catatan minimalis dengan sinkronisasi cloud real-time serta perlindungan enkripsi individual untuk catatan pribadi Anda.</string>
+    <string name="settings_privacy_title">Kebijakan Privasi</string>
+    <string name="settings_privacy_desc">Lihat bagaimana NoteKu menjaga privasi akun dan enkripsi catatan Anda.</string>
+    <string name="settings_privacy_dialog_body">NoteKu menyimpan catatan Anda secara pribadi dan terisolasi berdasarkan akun Google Anda di Cloud Firestore.\n\n• Catatan terkunci dienkripsi menggunakan AES-256-GCM sebelum dikirim ke cloud; isi aslinya tidak pernah disimpan dalam bentuk teks biasa.\n• PIN keamanan disimpan dalam bentuk hash tergarami dan kunci biometrik dilindungi oleh Android Keystore di perangkat Anda.\n• NoteKu tidak membagikan, menjual, atau mengakses isi catatan pribadi Anda untuk pihak ketiga.</string>
+    <string name="action_close">Tutup</string>
+</resources>

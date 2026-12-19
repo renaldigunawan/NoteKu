@@ -1,0 +1,6 @@
+{
+  "name": "NoteKu",
+  "description": "Aplikasi catatan minimalis dengan sinkronisasi cloud otomatis secara real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global hardened helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidColorKey(colorKey) {
+      return colorKey is string &&
+             colorKey.size() <= 20 &&
+             colorKey in ['default', 'sand', 'sage', 'sky', 'blush', 'mist'];
+    }
+
+    function isValidTags(tags) {
+      return tags is list &&
+             tags.size() <= 5 &&
+             (tags.size() == 0 || (tags[0] is string && tags[0].size() > 0 && tags[0].size() <= 30));
+    }
+
+    function isValidAuthMethod(authMethod) {
+      return authMethod is string &&
+             authMethod.size() <= 32 &&
+             authMethod in ['pin_only', 'biometric_and_pin'];
+    }
+
+    // Standalone validation blueprint for Note entity
+    function isValidNote(data, userId) {
+      return data.keys().hasOnly([
+               'userId',
+               'title',
+               'content',
+               'pinned',
+               'archived',
+               'locked',
+               'encryptedContent',
+               'colorKey',
+               'tags',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.userId is string &&
+             data.userId.size() > 0 &&
+             data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.title is string &&
+             data.title.size() <= 200 &&
+             data.content is string &&
+             data.content.size() <= 50000 &&
+             data.pinned is bool &&
+             data.archived is bool &&
+             (!('locked' in data) || data.locked is bool) &&
+             (!('encryptedContent' in data) || (data.encryptedContent is string && data.encryptedContent.size() <= 120000)) &&
+             (!('locked' in data) || !data.locked || data.content == '') &&
+             isValidColorKey(data.colorKey) &&
+             isValidTags(data.tags) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // Standalone validation blueprint for LockConfig security document
+    function isValidLockConfig(data, userId) {
+      return data.keys().hasOnly([
+               'userId',
+               'pinSalt',
+               'pinHash',
+               'keySalt',
+               'wrappedVaultKey',
+               'biometricEnabled',
+               'authMethod',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.userId is string &&
+             data.userId.size() > 0 &&
+             data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.pinSalt is string &&
+             data.pinSalt.size() >= 16 &&
+             data.pinSalt.size() <= 128 &&
+             data.pinHash is string &&
+             data.pinHash.size() >= 32 &&
+             data.pinHash.size() <= 256 &&
+             data.keySalt is string &&
+             data.keySalt.size() >= 16 &&
+             data.keySalt.size() <= 128 &&
+             data.wrappedVaultKey is string &&
+             data.wrappedVaultKey.size() >= 32 &&
+             data.wrappedVaultKey.size() <= 512 &&
+             data.biometricEnabled is bool &&
+             isValidAuthMethod(data.authMethod) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // User-scoped notes subcollection
+    match /users/{userId}/notes/{noteId} {
+      allow get: if isOwner(userId) && isValidId(noteId);
+
+      // Subcollection list is strictly isolated by the {userId} path wildcard
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'title',
+                         'content',
+                         'pinned',
+                         'archived',
+                         'colorKey',
+                         'tags',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidNote(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       isValidNote(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Edit note fields (including encrypted locked notes)
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'content', 'encryptedContent', 'locked', 'colorKey', 'tags', 'pinned', 'archived', 'updatedAt'
+                         ]) ||
+                         // Action: Lock or unlock a note
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'locked', 'content', 'encryptedContent', 'updatedAt'
+                         ]) ||
+                         // Action: Quick toggle pin
+                         incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt']) ||
+                         // Action: Quick toggle archive (may also unpin)
+                         incoming().diff(existing()).affectedKeys().hasOnly(['archived', 'pinned', 'updatedAt']) ||
+                         // Action: Quick change paper tint
+                         incoming().diff(existing()).affectedKeys().hasOnly(['colorKey', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(noteId);
+    }
+
+    // User-scoped lock security configuration (only single document `lockConfig`)
+    match /users/{userId}/security/{docId} {
+      allow get: if isOwner(userId) && docId == 'lockConfig';
+
+      allow create: if isOwner(userId) &&
+                       docId == 'lockConfig' &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'pinSalt',
+                         'pinHash',
+                         'keySalt',
+                         'wrappedVaultKey',
+                         'biometricEnabled',
+                         'authMethod',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidLockConfig(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       docId == 'lockConfig' &&
+                       isValidLockConfig(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'pinSalt', 'pinHash', 'keySalt', 'wrappedVaultKey', 'biometricEnabled', 'authMethod', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && docId == 'lockConfig';
+    }
+  }
+}

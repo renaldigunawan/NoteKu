@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "Note": {
+      "title": "Note",
+      "description": "A minimalist user note synced to Cloud Firestore under the owner's subcollection, with optional per-note encryption lock.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the note owner. Immutable after creation."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short note title (0 to 200 characters)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Plaintext note body text (0 to 50000 characters). Always empty string when locked is true."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned to the top of the list."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the note is archived."
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "Whether the note is individually locked and encrypted."
+        },
+        "encryptedContent": {
+          "type": "string",
+          "description": "AES-256-GCM encrypted note body payload when locked is true (empty when unlocked)."
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["default", "sand", "sage", "sky", "blush", "mist"],
+          "description": "Subtle paper tint key for the note card."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 5 short string tags (each up to 30 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp(). Immutable after creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "content",
+        "pinned",
+        "archived",
+        "colorKey",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LockConfig": {
+      "title": "LockConfig",
+      "description": "Per-user salted PIN verifier, PIN-wrapped vault key, and lock authentication preferences (no plaintext PIN).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner. Immutable after creation."
+        },
+        "pinSalt": {
+          "type": "string",
+          "description": "Base64 random salt used to hash the PIN with PBKDF2-HMAC-SHA256."
+        },
+        "pinHash": {
+          "type": "string",
+          "description": "Base64 PBKDF2-HMAC-SHA256 verifier hash of the user's PIN."
+        },
+        "keySalt": {
+          "type": "string",
+          "description": "Base64 random salt used to derive the key-encrypting key from the PIN."
+        },
+        "wrappedVaultKey": {
+          "type": "string",
+          "description": "AES-256-GCM wrapped 256-bit vault master key encrypted with the PIN-derived KEK."
+        },
+        "biometricEnabled": {
+          "type": "boolean",
+          "description": "Whether Android biometric unlock is enabled alongside PIN."
+        },
+        "authMethod": {
+          "type": "string",
+          "enum": ["pin_only", "biometric_and_pin"],
+          "description": "Preferred authentication method for locked notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "pinSalt",
+        "pinHash",
+        "keySalt",
+        "wrappedVaultKey",
+        "biometricEnabled",
+        "authMethod",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/Note"
+      },
+      "description": "User-isolated notes subcollection owned exclusively by {userId}."
+    },
+    "/users/{userId}/security/{docId}": {
+      "schema": {
+        "$ref": "#/entities/LockConfig"
+      },
+      "description": "User-isolated lock configuration document (docId = lockConfig) storing only hashed PIN verifier and wrapped vault key."
+    }
+  }
+}

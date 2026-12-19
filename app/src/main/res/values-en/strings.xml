@@ -1,0 +1,308 @@
+<resources>
+    <string name="app_name">NoteKu</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_tagline">A calm writing space, always synced in the cloud.</string>
+    <string name="auth_description">Sign in with your Google account so every note stays safely stored and accessible across your devices in real time.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Connecting account…</string>
+    <string name="auth_welcome_illustration_cd">Illustration of paper notes floating toward a cloud</string>
+    <string name="auth_feature_sync">Real-time sync</string>
+    <string name="auth_feature_offline">Ready offline</string>
+    <string name="auth_feature_private">Private &amp; isolated</string>
+    <string name="auth_error_no_activity">Unable to open Google Sign-In without an Activity context.</string>
+    <string name="auth_error_missing_config">Google Sign-In configuration not found.</string>
+    <string name="auth_error_unknown_credential">Unrecognized credential type.</string>
+    <string name="auth_error_generic">Failed to sign in with Google.</string>
+
+    <!-- Sync Status -->
+    <string name="sync_status_synced">Synced</string>
+    <string name="sync_status_syncing">Syncing…</string>
+    <string name="sync_status_offline">Offline · Saved locally</string>
+    <string name="sync_status_saving">Saving…</string>
+    <string name="sync_status_saved_cloud">Saved to cloud</string>
+
+    <!-- Relative Time & Word Count -->
+    <string name="time_just_now">Just now</string>
+    <string name="time_minutes_ago">%1$d min ago</string>
+    <string name="time_hours_ago">%1$d hr ago</string>
+    <string name="time_days_ago">%1$d d ago</string>
+    <string name="editor_word_char_count">%1$d words · %2$d chars</string>
+
+    <!-- Notes List -->
+    <string name="search_notes_placeholder">Search notes or tags…</string>
+    <string name="clear_search_cd">Clear search</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pinned">Pinned</string>
+    <string name="filter_archived">Archive</string>
+    <string name="section_pinned">PINNED</string>
+    <string name="section_other">OTHERS</string>
+    <string name="section_archived">ARCHIVED</string>
+    <string name="new_note_fab">New Note</string>
+    <string name="toggle_layout_grid_cd">Grid view</string>
+    <string name="toggle_layout_list_cd">List view</string>
+    <string name="account_menu_cd">Account and sync status</string>
+    <string name="note_options_cd">Note options</string>
+    <string name="untitled_note">Untitled</string>
+
+    <!-- Empty & Error States -->
+    <string name="empty_notes_title">A fresh page awaits</string>
+    <string name="empty_notes_subtitle">Start writing ideas, plans, or quick thoughts. Everything automatically syncs to the cloud.</string>
+    <string name="empty_pinned_title">No pinned notes yet</string>
+    <string name="empty_pinned_subtitle">Pin important notes to keep them right at the top.</string>
+    <string name="empty_archived_title">Archive is empty</string>
+    <string name="empty_archived_subtitle">Archived notes stay neatly tucked away here without cluttering your main list.</string>
+    <string name="empty_search_title">No results found</string>
+    <string name="empty_search_subtitle">Try a different keyword or clear your search filter.</string>
+    <string name="empty_illustration_cd">Illustration of an open notebook and pen</string>
+    <string name="error_loading_notes">Failed to load notes from the cloud</string>
+    <string name="retry_action">Try again</string>
+
+    <!-- Editor -->
+    <string name="editor_back_cd">Back and save</string>
+    <string name="editor_title_placeholder">Note title</string>
+    <string name="editor_content_placeholder">Start writing here…</string>
+    <string name="editor_pin_cd">Pin note</string>
+    <string name="editor_unpin_cd">Unpin note</string>
+    <string name="editor_archive_cd">Archive note</string>
+    <string name="editor_unarchive_cd">Unarchive note</string>
+    <string name="editor_color_cd">Choose paper color</string>
+    <string name="editor_delete_cd">Delete note</string>
+    <string name="editor_add_tag">+ Tag</string>
+    <string name="editor_remove_tag_cd">Remove tag %1$s</string>
+    <string name="editor_tag_dialog_title">Add tag</string>
+    <string name="editor_tag_placeholder">e.g. Personal, Work, Ideas</string>
+    <string name="editor_delete_dialog_title">Delete this note?</string>
+    <string name="editor_delete_dialog_body">This note will be permanently deleted from this device and the cloud.</string>
+    <string name="editor_select_note_prompt">Select a note on the left or create a new note to start writing.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_add">Add</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_unarchive">Unarchive</string>
+
+    <!-- Paper Tints -->
+    <string name="tint_default">Paper</string>
+    <string name="tint_sand">Sand</string>
+    <string name="tint_sage">Sage</string>
+    <string name="tint_sky">Sky</string>
+    <string name="tint_blush">Blush</string>
+    <string name="tint_mist">Mist</string>
+
+    <!-- Account Sheet -->
+    <string name="account_sheet_title">Account &amp; Cloud Sync</string>
+    <string name="account_sync_info">Your notes are saved automatically in Cloud Firestore and remain readable and editable offline.</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_total_notes">%1$d notes saved</string>
+
+    <!-- Snackbar & Status Messages -->
+    <string name="snackbar_note_archived">Note moved to archive</string>
+    <string name="snackbar_note_unarchived">Note restored to main list</string>
+    <string name="snackbar_note_deleted">Note deleted</string>
+    <string name="snackbar_note_pinned">Note pinned</string>
+    <string name="snackbar_note_unpinned">Note unpinned</string>
+    <string name="msg_pin_created">Security PIN created</string>
+    <string name="msg_pin_updated">Security PIN updated</string>
+    <string name="msg_note_locked">Note locked</string>
+    <string name="msg_note_unlocked">Note lock disabled</string>
+    <string name="msg_security_updated">Security settings updated</string>
+    <string name="msg_auto_sync_enabled">Auto-sync enabled</string>
+    <string name="msg_auto_sync_paused">Auto-sync paused (local mode)</string>
+    <string name="msg_syncing_cloud">Syncing notes with cloud…</string>
+    <string name="msg_backup_saved">Backup of %1$d notes saved</string>
+    <string name="msg_backup_failed">Failed to save backup file.</string>
+    <string name="msg_restore_empty">No notes were found in the backup file.</string>
+    <string name="msg_restore_success">Restored %1$d notes from backup</string>
+    <string name="msg_restore_failed">Failed to restore notes from backup.</string>
+    <string name="msg_restore_invalid">Backup file is invalid or corrupted.</string>
+
+    <!-- Error Messages -->
+    <string name="err_sync_cloud">Failed to sync notes from the cloud.</string>
+    <string name="err_save_pin">Failed to save security PIN.</string>
+    <string name="err_pin_incorrect">Incorrect PIN.</string>
+    <string name="err_pin_remaining">Incorrect PIN. Attempts remaining: %1$d.</string>
+    <string name="err_pin_lockout">Too many failed attempts. Try again in %1$d seconds.</string>
+    <string name="err_pin_lockout_30">Incorrect PIN 5 times. Try again in 30 seconds.</string>
+    <string name="err_pin_not_set">Security PIN has not been set yet.</string>
+    <string name="err_pin_same_as_old">New PIN must be different from your current PIN.</string>
+    <string name="err_pin_format">PIN must be 4 to 6 digits.</string>
+    <string name="err_biometric_need_pin">Enter your PIN once on this device to activate biometrics.</string>
+    <string name="err_biometric_resync">Biometric authentication needs to be re-synced. Please enter your PIN.</string>
+    <string name="err_use_pin_fallback">Please use your PIN.</string>
+    <string name="err_change_pin">Failed to change PIN.</string>
+    <string name="err_decrypt_open">Failed to decrypt locked note content.</string>
+    <string name="err_lock_note">Failed to lock note in the cloud.</string>
+    <string name="err_unlock_note">Failed to unlock note.</string>
+    <string name="err_decrypt_unlock">Failed to decrypt note while unlocking.</string>
+    <string name="err_update_security">Failed to update security settings.</string>
+    <string name="err_update_pin_status">Failed to update pin status.</string>
+    <string name="err_update_archive">Failed to update archive status.</string>
+    <string name="err_delete_note">Failed to delete note.</string>
+    <string name="err_locked_key_inactive">Encryption key is inactive; locked note changes were not saved.</string>
+    <string name="err_save_cloud">Failed to save note to cloud.</string>
+    <string name="err_sync_changes">Failed to sync changes.</string>
+    <string name="err_update_sync">Failed to update sync status.</string>
+
+    <!-- Lock Note & Security Settings -->
+    <string name="action_lock_note">Lock Note</string>
+    <string name="action_unlock_note">Unlock Note</string>
+    <string name="note_locked_cd">Locked note</string>
+    <string name="note_locked_badge">Locked</string>
+    <string name="lock_dialog_open_title">Locked Note</string>
+    <string name="lock_dialog_open_subtitle">Enter your PIN or use biometrics to open this note.</string>
+    <string name="lock_dialog_lock_title">Lock Note</string>
+    <string name="lock_dialog_lock_subtitle">Verify your identity to encrypt and lock this note.</string>
+    <string name="lock_dialog_unlock_title">Unlock Note</string>
+    <string name="lock_dialog_unlock_subtitle">Verify your identity to remove the lock from this note.</string>
+    <string name="lock_dialog_delete_title">Delete Locked Note</string>
+    <string name="lock_dialog_delete_subtitle">Verify your identity before deleting this locked note.</string>
+    <string name="lock_dialog_verify_title">Security Verification</string>
+    <string name="lock_dialog_verify_bio_provision">Enter your PIN to enable biometric authentication on this device.</string>
+    <string name="lock_dialog_verify_method">Verify your identity to change authentication method.</string>
+    <string name="security_settings_title">Security Settings</string>
+    <string name="security_settings_cd">Note security settings</string>
+    <string name="security_settings_subtitle">Protect private notes with PIN encryption and biometrics.</string>
+    <string name="security_pin_create">Create PIN</string>
+    <string name="security_pin_create_desc">Set a 4–6 digit PIN to lock private notes.</string>
+    <string name="security_pin_change">Change PIN</string>
+    <string name="security_pin_change_desc">Update your note security PIN.</string>
+    <string name="security_pin_status_ready">PIN active · Locked notes encrypted</string>
+    <string name="security_pin_status_unset">PIN not set</string>
+    <string name="security_biometric_title">Biometric Authentication</string>
+    <string name="security_biometric_desc_available">Use your device fingerprint or face recognition.</string>
+    <string name="security_biometric_desc_none_enrolled">No biometrics are enrolled in your device settings.</string>
+    <string name="security_biometric_desc_unavailable">This device does not support biometric authentication.</string>
+    <string name="security_auth_method_title">Authentication Method</string>
+    <string name="security_method_pin_only">PIN only</string>
+    <string name="security_method_pin_only_desc">Always ask for your NoteKu PIN to open locked notes.</string>
+    <string name="security_method_biometric_pin">Biometrics &amp; PIN</string>
+    <string name="security_method_biometric_pin_desc">Use Android fingerprint/face with PIN as fallback.</string>
+    <string name="security_auto_lock_title">Auto Lock</string>
+    <string name="security_auto_lock_desc">Set when locked notes require authentication again.</string>
+    <string name="security_auto_lock_immediate">Immediately</string>
+    <string name="security_auto_lock_1m">After 1 minute</string>
+    <string name="security_auto_lock_5m">After 5 minutes</string>
+    <string name="security_auto_lock_15m">After 15 minutes</string>
+    <string name="lock_pin_enter_hint">Enter your 4–6 digit PIN</string>
+    <string name="lock_pin_create_title">Create Security PIN</string>
+    <string name="lock_pin_create_subtitle">This PIN encrypts locked note contents and is never stored as plain text.</string>
+    <string name="lock_pin_confirm_title">Confirm PIN</string>
+    <string name="lock_pin_confirm_subtitle">Re-enter the same PIN to confirm.</string>
+    <string name="lock_pin_mismatch">Confirmation PIN does not match. Please try again.</string>
+    <string name="lock_pin_change_current_title">Enter Current PIN</string>
+    <string name="lock_pin_change_current_subtitle">Verify your existing PIN before creating a new one.</string>
+    <string name="lock_pin_change_new_title">Enter New PIN</string>
+    <string name="lock_pin_change_new_subtitle">Choose 4–6 digits different from your previous PIN.</string>
+    <string name="lock_use_biometric">Use Biometrics</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_continue">Continue</string>
+    <string name="lock_confirm">Save PIN</string>
+    <string name="lock_unlock_action">Unlock</string>
+    <string name="lock_biometric_prompt_title">NoteKu Authentication</string>
+    <string name="lock_biometric_prompt_subtitle">Verify biometrics to access your locked note</string>
+    <string name="lock_keypad_backspace_cd">Delete last digit</string>
+    <string name="lock_close_cd">Close authentication</string>
+    <string name="lock_enable_biometric_setup">Also enable biometric lock (fingerprint/face)</string>
+
+    <!-- Unified Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_cd">Open app settings</string>
+    <string name="settings_back_cd">Back to notes list</string>
+    <string name="settings_account_entry_subtitle">Appearance, language, security, notes, and data</string>
+    <string name="settings_search_placeholder">Search settings…</string>
+    <string name="settings_search_empty">No matching settings found for that keyword.</string>
+
+    <!-- A. Appearance -->
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_title">App Theme</string>
+    <string name="settings_theme_subtitle">Choose the app appearance that suits your preference.</string>
+    <string name="settings_theme_sheet_title">Choose Theme</string>
+    <string name="settings_theme_dark">Dark Mode</string>
+    <string name="settings_theme_dark_desc">Dark background that is gentle on your eyes.</string>
+    <string name="settings_theme_light">Light Mode</string>
+    <string name="settings_theme_light_desc">Clean, minimalist light paper aesthetic.</string>
+    <string name="settings_theme_system">Follow Android System</string>
+    <string name="settings_theme_system_desc">Automatically matches your Android system theme.</string>
+
+    <!-- Language -->
+    <string name="settings_section_language">Language</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_language_subtitle">Choose the language used by NoteKu.</string>
+    <string name="settings_language_sheet_title">Choose Language</string>
+    <string name="settings_language_id">Bahasa Indonesia</string>
+    <string name="settings_language_id_desc">Tampilkan antarmuka NoteKu dalam Bahasa Indonesia.</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_en_desc">Display the NoteKu interface in English.</string>
+
+    <!-- B. Security -->
+    <string name="settings_section_security">Security</string>
+    <string name="security_auth_method_desc">Choose how to verify locked notes.</string>
+
+    <!-- C. Note Settings -->
+    <string name="settings_section_notes">Note Settings</string>
+    <string name="settings_sort_order_title">Sort Order</string>
+    <string name="settings_sort_order_desc">Set how your notes are ordered.</string>
+    <string name="settings_sort_updated_desc">Last Updated</string>
+    <string name="settings_sort_created_desc">Date Created</string>
+    <string name="settings_sort_title_asc">Title (A–Z)</string>
+    <string name="settings_confirm_delete_title">Confirm Before Deleting</string>
+    <string name="settings_confirm_delete_desc">Show a confirmation dialog before permanently deleting a note.</string>
+    <string name="settings_default_layout_title">Note List Layout</string>
+    <string name="settings_default_layout_desc">Choose your notes layout.</string>
+    <string name="settings_default_layout_list">List</string>
+    <string name="settings_default_layout_grid">Grid</string>
+    <string name="settings_default_tint_title">Default Paper Color</string>
+    <string name="settings_default_tint_desc">Choose the color for new notes.</string>
+    <string name="settings_selected_cd">Selected</string>
+
+    <!-- D. Sync & Data -->
+    <string name="settings_section_sync">Sync &amp; Data</string>
+    <string name="settings_sync_status_title">Sync Status</string>
+    <string name="settings_sync_last_time_label">Last synced</string>
+    <string name="settings_sync_never">Not synced yet</string>
+    <string name="settings_sync_count_label">Synced notes</string>
+    <string name="settings_sync_count_value">%1$d notes</string>
+    <string name="settings_sync_in_progress">Sync in progress…</string>
+    <string name="settings_sync_error_prefix">Sync failed: %1$s</string>
+    <string name="settings_sync_notes_summary">%1$d notes · %2$d locked</string>
+    <string name="settings_sync_now">Sync now</string>
+    <string name="settings_auto_sync_title">Auto-sync</string>
+    <string name="settings_auto_sync_desc">Sync note changes in real time with Cloud Firestore.</string>
+    <string name="settings_auto_sync_paused">Auto-sync paused · Local mode active</string>
+    <string name="settings_backup_info_title">Last Backup</string>
+    <string name="settings_backup_none">No backup yet</string>
+    <string name="settings_backup_status_label">Status</string>
+    <string name="settings_backup_status_success">Succeeded</string>
+    <string name="settings_backup_status_failed">Failed</string>
+    <string name="settings_backup_time_label">Date &amp; time</string>
+    <string name="settings_backup_size_label">File size</string>
+    <string name="settings_backup_location_label">Location</string>
+    <string name="settings_backup_location_device">Device Storage</string>
+    <string name="settings_backup_location_drive">Google Drive</string>
+    <string name="settings_backup_location_downloads">Downloads Folder</string>
+    <string name="settings_backup_title">Back Up Notes</string>
+    <string name="settings_backup_desc">Export all notes to a JSON file. Locked notes remain encrypted.</string>
+    <string name="settings_restore_title">Restore Notes</string>
+    <string name="settings_restore_desc">Import notes from a previous NoteKu JSON backup file.</string>
+
+    <!-- Storage Info -->
+    <string name="settings_section_storage">Storage Info</string>
+    <string name="settings_storage_total_notes">Total notes</string>
+    <string name="settings_storage_locked_notes">Locked notes</string>
+    <string name="settings_storage_pinned_notes">Pinned notes</string>
+    <string name="settings_storage_archived_notes">Archived notes</string>
+    <string name="settings_storage_total_size">Total note data size</string>
+
+    <!-- E. About NoteKu -->
+    <string name="settings_section_about">About NoteKu</string>
+    <string name="settings_about_version_title">App Version</string>
+    <string name="settings_about_version_value">Version %1$s (Build %2$d)</string>
+    <string name="settings_about_info_title">App Information</string>
+    <string name="settings_about_info_desc">NoteKu is a minimalist notes app with real-time cloud sync and individual encryption protection for your private notes.</string>
+    <string name="settings_privacy_title">Privacy Policy</string>
+    <string name="settings_privacy_desc">Learn how NoteKu protects your account privacy and note encryption.</string>
+    <string name="settings_privacy_dialog_body">NoteKu stores your notes privately and isolated under your Google account in Cloud Firestore.\n\n• Locked notes are encrypted using AES-256-GCM before being sent to the cloud; their original content is never stored as plain text.\n• Your security PIN is stored as a salted hash and biometric keys are protected by Android Keystore on your device.\n• NoteKu never shares, sells, or accesses your private notes for third parties.</string>
+    <string name="action_close">Close</string>
+</resources>
